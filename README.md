@@ -8,36 +8,36 @@ A Morpheus plugin for integrating with **CyberArk Privileged Access Manager (PAM
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                        Morpheus                                   │
-│                                                                   │
-│  ┌──────────────────────┐   ┌──────────────────────────────────┐ │
-│  │  Cypher Mount Point  │   │  Trust Integration               │ │
-│  │  cyberarkpam/        │   │  Infrastructure > Trust >        │ │
-│  │                      │   │  Integrations > CyberArk PAM     │ │
-│  │  cyberarkpam/        │   │                                  │ │
-│  │  <SafeName>/         │   │  • Account discovery (metadata)  │ │
-│  │  <AccountId>         │   │  • Credential store (ref only)   │ │
-│  └──────────┬───────────┘   └──────────────┬───────────────────┘ │
-│             │                              │                      │
-│             └──────────┬───────────────────┘                      │
-│                        │                                          │
-│              ┌─────────▼──────────┐                              │
-│              │  CyberArkPAMAPI    │  (HTTP client layer)         │
-│              └─────────┬──────────┘                              │
+│                        Morpheus                                 |
+│                                                                 │
+│  ┌──────────────────────┐   ┌──────────────────────────────────┐│
+│  │  Cypher Mount Point  │   │  Trust Integration               ││
+│  │  cyberarkpam/        │   │  Infrastructure > Trust >        ││
+│  │                      │   │  Integrations > CyberArk PAM     ││
+│  │  cyberarkpam/        │   │                                  ││
+│  │  <SafeName>/         │   │  • Account discovery (metadata)  ││
+│  │  <AccountId>         │   │  • Credential store (ref only)   ││
+│  └──────────┬───────────┘   └──────────────┬───────────────────┘│
+│             │                              │                    │
+│             └──────────┬───────────────────┘                    │
+│                        │                                        │
+│              ┌─────────▼──────────┐                             │
+│              │  CyberArkPAMAPI    │  (HTTP client layer)        │
+│              └─────────┬──────────┘                             │
 └────────────────────────┼────────────────────────────────────────┘
                          │  HTTPS / PVWA REST API
                          ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                   CyberArk PAM                                    │
-│                                                                   │
+│                   CyberArk PAM                                  │
+│                                                                 │
 │  PVWA  ──►  Vault  ──►  Safes  ──►  Accounts (Secrets)          │
-│  (REST API gateway)                                               │
-│                                                                   │
-│  Auth:  POST /PasswordVault/API/auth/{type}/Logon                │
-│  List:  GET  /PasswordVault/API/Accounts                         │
-│  Get:   GET  /PasswordVault/API/Accounts/{id}/Password/Retrieve  │
-│  Add:   POST /PasswordVault/API/Accounts                         │
-│  Upd:   POST /PasswordVault/API/Accounts/{id}/Password/Update    │
+│  (REST API gateway)                                             │
+│                                                                 │
+│  Auth:  POST /PasswordVault/API/auth/{type}/Logon               │
+│  List:  GET  /PasswordVault/API/Accounts                        │
+│  Get:   GET  /PasswordVault/API/Accounts/{id}/Password/Retrieve │
+│  Add:   POST /PasswordVault/API/Accounts                        │
+│  Upd:   POST /PasswordVault/API/Accounts/{id}/Password/Update   │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
